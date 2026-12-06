@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Dados do SFN e SNCC</title>
+<meta name="description" content="18 painéis gratuitos com dados públicos do Banco Central sobre o Sistema Financeiro Nacional e o cooperativismo de crédito.">
+<style>
+:root{--bg:#f3f7f6;--panel:#fff;--soft:#f6faf9;--tint:#edf7f4;--line:#d7e7e4;--line2:#bddbd5;--text:#0b303b;--muted:#56717a;--muted2:#789097;--teal:#008f7e;--teal-d:#006b60;--navy:#003641;--mint:#53cdbb;--lime:#c8d400;--green:#80b918;--purple:#667bd8;--rose:#d85b73;--amber:#f0b840;--shadow:0 8px 24px rgba(11,48,59,.06);--r:13px;--side:286px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Aptos,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* ---------- barra lateral ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--navy);color:#d9ece8;display:flex;flex-direction:column;z-index:30;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand .lg{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--mint));display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex:none}
+.brand b{display:block;color:#fff;font-size:14.5px;line-height:1.2}
+.brand small{color:#8fb6ae;font-size:11.5px}
+.sbody{flex:1;overflow:auto;padding:10px 10px 18px}
+.sbody::-webkit-scrollbar{width:8px}.sbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
+.nav-home{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#fff;font-weight:700;margin-bottom:6px}
+.nav-home svg{width:17px;height:17px}
+.grp{margin-top:12px}
+.grp h4{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7fa9a1;padding:0 10px 6px;font-weight:800}
+.it{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;color:#d9ece8;font-size:13px;line-height:1.25;border-left:3px solid transparent}
+.it .bd{width:30px;height:24px;border-radius:7px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:9.5px;font-weight:900;color:#bfe7df;flex:none;letter-spacing:.2px}
+.it:hover,.nav-home:hover{background:rgba(255,255,255,.07)}
+.it.on,.nav-home.on{background:rgba(83,205,187,.16);color:#fff;border-left-color:var(--mint)}
+.it.on .bd{background:var(--teal);color:#fff}
+.sfoot{padding:12px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#7fa9a1;line-height:1.45}
+
+/* ---------- área principal ---------- */
+.main{margin-left:var(--side);min-height:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:18px 22px 30px}
+.topm{display:none}
+.hd{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;padding:16px 22px;position:relative;overflow:hidden}
+.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--mint) 60%,var(--lime))}
+.badge{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.hd h1{font-size:23px;line-height:1.15;color:var(--navy);letter-spacing:-.01em}
+.hd .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.hd .sub b{color:var(--teal-d)}
+.hd .ref{margin-left:auto;text-align:right;flex:none}
+.hd .ref small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted2);font-weight:800}
+.hd .ref span{font-size:21px;font-weight:900;color:var(--teal-d)}
+
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 15px;border-top:4px solid var(--c,var(--teal))}
+.kpi .l{font-size:10.5px;letter-spacing:.08em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-size:23px;font-weight:900;margin-top:5px;color:var(--navy);white-space:nowrap}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px}
+.srch{position:relative;flex:1 1 260px;max-width:380px}
+.srch input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px 9px 34px;font:inherit;color:var(--text);background:var(--soft)}
+.srch input:focus{outline:none;border-color:var(--teal);background:#fff}
+.srch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:700}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.cnt{margin-left:auto;color:var(--muted);font-size:12.5px}
+
+.sec{margin-top:20px}
+.sec h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);font-weight:900;margin:0 2px 10px;display:flex;align-items:center;gap:10px}
+.sec h2:after{content:"";flex:1;height:1px;background:var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 16px 14px;display:flex;flex-direction:column;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.ch .badge{width:44px;height:44px;font-size:11px;border-radius:11px}
+.ch h3{font-size:15.5px;line-height:1.25;color:var(--navy)}
+.ch .db{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;color:var(--teal-d);background:var(--tint);border-radius:6px;padding:2px 7px}
+.card p{color:var(--muted);font-size:12.8px;line-height:1.5;margin-top:10px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.st div{background:var(--soft);border-radius:9px;padding:8px 9px;border:1px solid var(--line)}
+.st b{display:block;font-size:15px;font-weight:900;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st span{display:block;font-size:10.8px;color:var(--muted);line-height:1.3;margin-top:2px}
+.src{font-size:11px;color:var(--muted2);margin-top:auto;padding-top:10px;line-height:1.4}
+.acts{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:8px 10px;font-weight:800;font-size:12.5px;border:1.5px solid var(--teal);color:var(--teal-d);background:#fff}
+.btn.pri{background:var(--teal);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.btn svg{width:14px;height:14px}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6;background:var(--panel);border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow)}
+.foot b{color:var(--text)}
+
+/* ---------- painel incorporado ---------- */
+.viewer{display:none;flex-direction:column;height:100vh}
+.vbar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:var(--shadow);z-index:2}
+.vbar .badge{width:36px;height:36px;font-size:10px;border-radius:9px}
+.vbar h2{font-size:15.5px;color:var(--navy);line-height:1.2}
+.vbar small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.vbar .sp{flex:1}
+.vbar .btn{flex:none;padding:7px 12px}
+.frame{flex:1;position:relative;background:var(--bg)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.load i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--teal);animation:sp 1s linear infinite;display:block;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+body.view .home{display:none}
+body.view .viewer{display:flex}
+.navbtn{display:none}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+ .hd h1{font-size:19px}
+ .side{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.3)}
+ body.menu .side{transform:none}
+ .main{margin-left:0}
+ .navbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--navy);flex:none}
+ .navbtn svg{width:20px;height:20px}
+ .topm{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+ .topm b{color:var(--navy)}
+ .hd{flex-wrap:wrap}.hd .ref{margin-left:0;text-align:left}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .vbar .lbl{display:none}
+ .shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none}
+ body.menu .shade{display:block}
+}
+@media print{.side,.bar,.acts,.navbtn{display:none!important}.main{margin:0}.card{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+ <div class="brand"><div class="lg">SFN</div><div><b>Portal de Dados</b><small>SFN e SNCC</small></div></div>
+ <div class="sbody" id="nav"></div>
+ <div class="sfoot">Dados públicos do Banco Central do Brasil.<br>Painéis de estudo, sem caráter oficial.</div>
+</aside>
+<div class="shade" id="shade"></div>
+
+<main class="main">
+ <!-- início -->
+ <section class="home">
+  <div class="wrap">
+   <div class="topm"><button class="navbtn" data-menu aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Portal de Dados do SFN e SNCC</b></div>
+   <header class="hd">
+    <div class="badge">SFN</div>
+    <div><h1>Portal de Dados do SFN e SNCC</h1>
+    <div class="sub">18 painéis interativos e gratuitos com dados do <b>Banco Central do Brasil</b>: IF.data, Cosif, SCR.data, SGS, ESTBAN, Unicad, CCS e MDCR</div></div>
+    <div class="ref"><small>ATUALIZADO EM</small><span>Dez/2026</span></div>
+   </header>
+   <div class="kpis" id="kpis"></div>
+   <div class="bar">
+    <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar painel, tema ou fonte" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+    <span class="cnt" id="cnt"></span>
+   </div>
+   <div id="list"></div>
+   <div class="empty" id="empty">Nenhum painel encontrado para essa busca.</div>
+   <div class="foot"><b>Sobre o portal.</b> Cada painel roda direto no navegador, com filtros, rankings e gráficos interativos, e pode ser aberto aqui dentro (pelo menu lateral ou pelo botão "Abrir aqui") ou numa aba própria. Os números dos cartões são destaques da data-base indicada em cada painel. As fontes são dados públicos do Banco Central do Brasil, tratados para fins de estudo e comparação; os painéis não são publicações oficiais do BCB e não constituem recomendação de investimento.</div>
+  </div>
+ </section>
+
+ <!-- painel incorporado -->
+ <section class="viewer">
+  <div class="vbar">
+   <button class="navbtn" data-menu aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+   <div class="badge" id="vb"></div>
+   <div><h2 id="vt"></h2><small id="vs"></small></div>
+   <span class="sp"></span>
+   <a class="btn" id="vhome" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span class="lbl">Início</span></a>
+   <a class="btn pri" id="vnew" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="lbl">Abrir em nova aba</span></a>
+  </div>
+  <div class="frame"><div class="load" id="load"><div><i></i>Carregando o painel…</div></div><iframe id="ifr" title="Painel" loading="eager"></iframe></div>
+ </section>
+</main>
+
+<script>
+const BASE="https://rodrigo-santana-projeto-metax.github.io/";
+const GRUPOS=[["coop","Cooperativismo de Crédito (SNCC)"],["inst","Instituições e Estrutura do SFN"],["cred","Crédito, Pagamentos e Riscos"],["capt","Captação e Funding"]];
+const P=[
+ {id:"sncc-em-numeros",g:"coop",b:"SNCC",t:"SNCC em Números",db:"Jun/2026",d:"Retrato das 729 cooperativas de crédito singulares: crédito, captação, cooperados, mapa por estado, ranking e raio-X de cada cooperativa, com projeção para 2027 e cenário de estresse.",s:[["≈ R$ 1 tri","ativos das singulares"],["25 mi","cooperados"],["+15,8%","ativos em 12 meses"]],f:"BCB · dados públicos das cooperativas singulares",k:"sicoob sicredi cresol ranking raio-x projeção cooperados"},
+ {id:"sfn-panorama-sncc",g:"coop",b:"SNCC",t:"Panorama do SNCC",db:"Dez/2025",d:"O Anexo Estatístico do Panorama do Sistema Nacional de Crédito Cooperativo em 10 capítulos: organização, cooperados, ativos, captações, resultado, solvência, risco de crédito e crédito rural.",s:[["R$ 1,04 tri","ativos (+17,0%)"],["21,2 mi","cooperados"],["21,4%","índice de Basileia"]],f:"BCB · Panorama do SNCC, Anexo Estatístico",k:"basileia solvência captações patrimônio rural"},
+ {id:"sncc-balancetes-cooperativas",g:"coop",b:"4010",t:"Balancetes das Cooperativas",db:"Jun/2026",d:"Balancetes Cosif das cooperativas singulares, centrais e confederação: ranking com faróis em 11 indicadores, balanço ativo × passivo e DRE com a variação de cada conta.",s:[["R$ 992,6 bi","ativos"],["+19,2%","depósitos em 12m"],["12,6% a.a.","resultado / PL"]],f:"BCB · balancetes Cosif (doc. 4010)",k:"cosif dre balanço faróis rentabilidade"},
+ {id:"sncc-balancos-combinados",g:"coop",b:"4413",t:"Balanços Combinados",db:"Jun/2026",d:"Os 7 sistemas cooperativos lado a lado (Sicoob, Sicredi, Cresol, Unicred, Ailos, Credisis e Uniprime), com o combinado de cada central, composição do ativo, funding e indicadores.",s:[["R$ 1,11 tri","ativos dos sistemas"],["88%","Sicredi + Sicoob"],["+18,1%","ativos em 12m"]],f:"BCB · combinados cooperativos (docs. 4413, 4423, 4433)",k:"sistemas centrais sicoob sicredi cresol unicred ailos"},
+ {id:"sfn-clientes-e-cooperados",g:"coop",b:"5300",t:"Clientes e Cooperados",db:"Ago/2026",d:"Cooperados por cooperativa, sistema, central, município e UF (Documento 5300) e os clientes do sistema financeiro pelo Cadastro de Clientes do SFN (CCS) desde 2005.",s:[["25,5 mi","cooperados"],["44,9%","mulheres entre os PF"],["6,5","instituições por cliente"]],f:"BCB · Documento 5300 e Estatísticas do CCS",k:"cooperados clientes ccs municípios mulheres"},
+ {id:"sfn-credito-rural",g:"coop",b:"MDCR",t:"Crédito Rural",db:"Jul–out/2026",d:"Crédito rural concedido safra a safra e mês a mês, por tipo de instituição, sistema, UF, finalidade, programa e perfil do tomador, com ranking e raio-X de cada instituição.",s:[["> 30%","fatia das cooperativas"],["R$ 97,4 bi","cooperativas na safra 25/26"],["37%","do Pronaf via coops"]],f:"BCB · Matriz de Dados do Crédito Rural (MDCR)",k:"agro pronaf safra rural agronegócio"},
+ {id:"sfn-scr-data",g:"cred",b:"SCR",t:"SCR.Data — Operações de Crédito",db:"Jul/2026",d:"Carteira ativa, inadimplência e ativo problemático desde 2012, por modalidade, porte, faixa de renda, ocupação, CNAE, UF, origem dos recursos e indexador.",s:[["R$ 7,25 tri","carteira ativa"],["5,04%","inadimplência"],["8,75%","ativo problemático"]],f:"BCB · SCR.data",k:"risco inadimplência modalidades uf cnae"},
+ {id:"sfn-estatisticas-monetarias-e-de-credito",g:"cred",b:"R$",t:"Estatísticas Monetárias e de Crédito",db:"Out/2026",d:"Saldo e concessões de crédito, juros, spread, ICC, inadimplência, endividamento e comprometimento de renda das famílias, base monetária e agregados M1 a M4.",s:[["R$ 7,47 tri","saldo de crédito"],["32,93% a.a.","taxa média"],["50,0%","endividamento das famílias"]],f:"BCB · Nota de Estatísticas Monetárias e de Crédito e SGS",k:"juros spread endividamento famílias selic m2"},
+ {id:"sfn-taxas-de-credito",g:"cred",b:"%",t:"Taxas de Juros por Instituição",db:"Out/2026",d:"Taxas de juros das operações de crédito por instituição em 23 modalidades, com mediana e faixa do mercado, ranking e comparação com a Selic.",s:[["32,36% a.a.","taxa média"],["13,75%","Selic"],["1.354%","maior taxa do rotativo"]],f:"BCB · taxas de juros por instituição e SGS",k:"juros taxas ranking cartão rotativo consignado"},
+ {id:"sfn-estban",g:"cred",b:"EB",t:"ESTBAN — Crédito e Agências por Município",db:"Ago/2026",d:"Crédito, captação, poupança e agências por município, UF e banco, com crédito rural e imobiliário, concentração (HHI) e municípios que ficaram sem agência.",s:[["R$ 6,01 tri","crédito das agências"],["12.839","agências"],["−1.905","agências em 12m"]],f:"BCB · ESTBAN (doc. 4500)",k:"agências municípios poupança captação bancos"},
+ {id:"sfn-ifdata-conglomerados-financeiros",g:"inst",b:"IF",t:"IF.data — Conglomerados Financeiros",db:"Jun/2026",d:"Ativo, crédito, captações, patrimônio e lucro de todas as instituições do SFN, com filtros em cascata por segmento, tipo, sistema, central, instituição e UF.",s:[["R$ 19,5 tri","ativos do SFN"],["1.458","instituições"],["6,4%","fatia das cooperativas"]],f:"BCB · IF.data (relatório resumo)",k:"bancos ativos lucro ranking instituições"},
+ {id:"sfn-ifdata-conglomerados-prudenciais",g:"inst",b:"IF",t:"IF.data — Conglomerados Prudenciais",db:"Jun/2026",d:"Visão prudencial do SFN e aba de carteira de crédito em 8 aberturas: modalidade, porte, atividade econômica, prazo, indexador, região e carteiras C1 a C5.",s:[["R$ 8,1 tri","carteira de crédito"],["4,36%","inadimplência"],["7,41%","ativos problemáticos"]],f:"BCB · IF.data (resumo e relatórios de crédito)",k:"prudencial carteira vencidos porte atividade"},
+ {id:"sfn-evolucao",g:"inst",b:"SFN",t:"Evolução do SFN",db:"Mai/2026",d:"Quantidade de instituições por tipo mês a mês, autorizações e cancelamentos, fintechs (SCD e SEP), instituições de pagamento, bancos e capital estrangeiro.",s:[["1.785","instituições"],["206","instituições de pagamento"],["766","cooperativas"]],f:"BCB · Evolução do SFN (Unicad)",k:"fintech scd sep instituições de pagamento autorizações"},
+ {id:"sfn-presenca-e-expansao",g:"inst",b:"AG",t:"Presença e Expansão",db:"30/11/2026",d:"Agências, postos e correspondentes nos 5.571 municípios: mapa, capilaridade de cada grupo, municípios atendidos só por cooperativa e expansão desde 2019.",s:[["13.443","agências"],["23.127","postos de atendimento"],["727","municípios só com coop"]],f:"BCB · Unicad e IBGE (população 2025)",k:"mapa municípios agências postos correspondentes capilaridade"},
+ {id:"sfn-depositos-a-prazo",g:"capt",b:"DP",t:"Depósitos a Prazo",db:"Jun/2026",d:"Estoque de CDB, RDB e DPGE por segmento, prazo a decorrer, resgate antecipado, detentor e emissor, com aba de cooperativas e série desde 2006.",s:[["R$ 3,83 tri","estoque"],["12,7%","cooperativas"],["+24,7%","coops em 12m"]],f:"BCB · Estatísticas de depósitos a prazo",k:"cdb rdb dpge captação funding"},
+ {id:"sfn-letras-financeiras",g:"capt",b:"LF",t:"Letras Financeiras",db:"Out/2026",d:"Estoque e crescimento das Letras Financeiras, comparação com depósitos a prazo e letras de crédito, peso no M2 e nos títulos privados, e a régua da B3.",s:[["R$ 761,5 bi","estoque"],["+13,1%","em 12 meses"],["9,6%","do M2"]],f:"BCB · SGS (M2) e B3",k:"lf funding renda fixa m2 b3"},
+ {id:"sfn-consorcios",g:"capt",b:"4110",t:"Consórcios",db:"Set/2026",d:"Balancetes das administradoras e dos grupos de consórcio: ativo, receita de taxa de administração, resultado, carteira dos grupos e bens a contemplar, por vínculo.",s:[["R$ 1,01 tri","cotas a receber"],["122","administradoras"],["50,8% a.a.","resultado / PL"]],f:"BCB · balancetes (docs. 4010 e 4110)",k:"consórcio administradoras grupos ademicon"},
+ {id:"sfn-digitalizacao-financeira",g:"cred",b:"PIX",t:"Digitalização Financeira",db:"Out/2026",d:"Pix por natureza, forma de iniciação, região e idade; Pix × cartões × boleto × TED × cheque; canais de atendimento, chaves Pix por instituição e segurança (MED).",s:[["8,12 bi","Pix no mês"],["57,6%","dos pagamentos"],["187,8 mi","usuários do Pix"]],f:"BCB · Estatísticas do Pix e de Pagamentos de Varejo",k:"pix pagamentos cartões boleto ted canais celular"}
+];
+const KPI=[
+ {l:"Painéis",v:"18",n:"4 grupos temáticos",c:"var(--teal)"},
+ {l:"Ativos do SFN",v:"R$ 19,5 tri",n:"IF.data · jun/2026",c:"var(--purple)"},
+ {l:"Carteira de crédito",v:"R$ 7,25 tri",n:"SCR.data · jul/2026",c:"var(--amber)"},
+ {l:"Inadimplência",v:"5,04%",n:"> 90 dias · jul/2026",c:"var(--rose)"},
+ {l:"Cooperados",v:"25,5 mi",n:"704 cooperativas · ago/2026",c:"var(--green)"},
+ {l:"Pix no mês",v:"8,12 bi",n:"transações · out/2026",c:"var(--lime)"}];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const IC={ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>'};
+let G="all";
+
+/* menu lateral */
+$("#nav").innerHTML=`<a class="nav-home on" href="#" data-home>${IC.home}Início · todos os painéis</a>`+GRUPOS.map(([g,n])=>`<div class="grp"><h4>${n}</h4>${P.filter(p=>p.g===g).map(p=>`<a class="it" href="#${p.id}" data-id="${p.id}" title="${esc(p.t)}"><span class="bd">${p.b}</span>${esc(p.t)}</a>`).join("")}</div>`).join("");
+/* indicadores */
+$("#kpis").innerHTML=KPI.map(k=>`<div class="kpi" style="--c:${k.c}"><div class="l">${k.l}</div><div class="v">${k.v}</div><div class="n">${k.n}</div></div>`).join("");
+/* filtros por grupo */
+$("#chips").innerHTML=[["all","Todos"],...GRUPOS].map(([g,n])=>`<button class="chip${g===G?" on":""}" data-g="${g}">${n}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;G=b.dataset.g;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));list()};
+$("#q").oninput=list;
+
+function card(p){return `<article class="card"><div class="ch"><div class="badge">${p.b}</div><div><h3>${esc(p.t)}</h3><span class="db">Data-base: ${p.db}</span></div></div>
+ <p>${esc(p.d)}</p><div class="st">${p.s.map(([v,l])=>`<div><b title="${esc(v)}">${v}</b><span>${l}</span></div>`).join("")}</div>
+ <div class="src">${esc(p.f)}</div>
+ <div class="acts"><a class="btn pri" href="#${p.id}">${IC.open}Abrir aqui</a><a class="btn" href="${BASE+p.id}/" target="_blank" rel="noopener">${IC.ext}Nova aba</a></div></article>`}
+function list(){
+ const q=norm($("#q").value.trim());let n=0;
+ const html=GRUPOS.filter(([g])=>G==="all"||G===g).map(([g,nm])=>{const ps=P.filter(p=>p.g===g&&(!q||norm([p.t,p.d,p.f,p.k,p.b].join(" ")).includes(q)));n+=ps.length;return ps.length?`<div class="sec"><h2>${nm}</h2><div class="grid">${ps.map(card).join("")}</div></div>`:""}).join("");
+ $("#list").innerHTML=html;$("#empty").style.display=n?"none":"block";$("#cnt").textContent=n===P.length?"18 painéis":`${n} de 18 painéis`;
+}
+
+/* navegação: #id abre o painel dentro do portal */
+function route(){
+ const id=decodeURIComponent(location.hash.slice(1)),p=P.find(x=>x.id===id);
+ document.querySelectorAll(".it").forEach(a=>a.classList.toggle("on",!!p&&a.dataset.id===p.id));
+ $(".nav-home").classList.toggle("on",!p);document.body.classList.remove("menu");
+ if(!p){document.body.classList.remove("view");document.title="Portal de Dados do SFN e SNCC";const f=$("#ifr");if(f.src)f.removeAttribute("src");return}
+ document.body.classList.add("view");document.title=p.t+" · Portal de Dados do SFN e SNCC";
+ $("#vb").textContent=p.b;$("#vt").textContent=p.t;$("#vs").textContent="Data-base "+p.db+" · "+p.f;$("#vnew").href=BASE+p.id+"/";
+ const f=$("#ifr"),u=BASE+p.id+"/";if(f.getAttribute("src")!==u){$("#load").style.display="grid";f.src=u}
+ const a=document.querySelector(`.it[data-id="${p.id}"]`);if(a)a.scrollIntoView({block:"nearest"});
+}
+$("#ifr").onload=()=>{$("#load").style.display="none"};
+$("#vhome").onclick=e=>{e.preventDefault();history.pushState(null,"",location.pathname+location.search);route()};
+$("[data-home]").onclick=e=>{e.preventDefault();history.pushState(null,"",location.pathname+location.search);route()};
+document.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>document.body.classList.toggle("menu"));
+$("#shade").onclick=()=>document.body.classList.remove("menu");
+addEventListener("hashchange",route);addEventListener("popstate",route);
+list();route();
+</script>
+</body>
+</html>
