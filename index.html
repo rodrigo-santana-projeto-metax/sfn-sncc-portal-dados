@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal de Dados do SFN e SNCC</title>
-<meta name="description" content="18 painéis gratuitos com dados públicos do Banco Central sobre o Sistema Financeiro Nacional e o cooperativismo de crédito.">
+<meta name="description" content="21 painéis gratuitos com dados públicos do Banco Central e da Susep sobre o Sistema Financeiro Nacional e o cooperativismo de crédito.">
 <style>
 :root{--bg:#f3f7f6;--panel:#fff;--soft:#f6faf9;--tint:#edf7f4;--line:#d7e7e4;--line2:#bddbd5;--text:#0b303b;--muted:#56717a;--muted2:#789097;--teal:#008f7e;--teal-d:#006b60;--navy:#003641;--mint:#53cdbb;--lime:#c8d400;--green:#80b918;--purple:#667bd8;--rose:#d85b73;--amber:#f0b840;--shadow:0 8px 24px rgba(11,48,59,.06);--r:13px;--side:286px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -128,7 +128,7 @@ body.view .viewer{display:flex}
 <aside class="side" id="side">
  <div class="brand"><div class="lg">SFN</div><div><b>Portal de Dados</b><small>SFN e SNCC</small></div></div>
  <div class="sbody" id="nav"></div>
- <div class="sfoot">Dados públicos do Banco Central do Brasil.<br>Painéis de estudo, sem caráter oficial.</div>
+ <div class="sfoot">Dados públicos do Banco Central do Brasil e da Susep.<br>Painéis de estudo, sem caráter oficial.</div>
 </aside>
 <div class="shade" id="shade"></div>
 
@@ -140,7 +140,7 @@ body.view .viewer{display:flex}
    <header class="hd">
     <div class="badge">SFN</div>
     <div><h1>Portal de Dados do SFN e SNCC</h1>
-    <div class="sub">18 painéis interativos e gratuitos com dados do <b>Banco Central do Brasil</b>: IF.data, Cosif, SCR.data, SGS, ESTBAN, Unicad, CCS e MDCR</div></div>
+    <div class="sub">21 painéis interativos e gratuitos com dados do <b>Banco Central do Brasil</b> (IF.data, Cosif, SCR.data, SGS, ESTBAN, Unicad, CCS, MDCR e Mercado Imobiliário) e da <b>Susep</b></div></div>
     <div class="ref"><small>ATUALIZADO EM</small><span>Dez/2026</span></div>
    </header>
    <div class="kpis" id="kpis"></div>
@@ -151,7 +151,7 @@ body.view .viewer{display:flex}
    </div>
    <div id="list"></div>
    <div class="empty" id="empty">Nenhum painel encontrado para essa busca.</div>
-   <div class="foot"><b>Sobre o portal.</b> Cada painel roda direto no navegador, com filtros, rankings e gráficos interativos, e pode ser aberto aqui dentro (pelo menu lateral ou pelo botão "Abrir aqui") ou numa aba própria. Os números dos cartões são destaques da data-base indicada em cada painel. As fontes são dados públicos do Banco Central do Brasil, tratados para fins de estudo e comparação; os painéis não são publicações oficiais do BCB e não constituem recomendação de investimento.</div>
+   <div class="foot"><b>Sobre o portal.</b> Cada painel roda direto no navegador, com filtros, rankings e gráficos interativos, e pode ser aberto aqui dentro (pelo menu lateral ou pelo botão "Abrir aqui") ou numa aba própria. Os números dos cartões são destaques da data-base indicada em cada painel. As fontes são dados públicos do Banco Central do Brasil e da Susep, tratados para fins de estudo e comparação; os painéis não são publicações oficiais do BCB e não constituem recomendação de investimento.</div>
   </div>
  </section>
 
@@ -182,18 +182,21 @@ const P=[
  {id:"sfn-scr-data",g:"cred",b:"SCR",t:"SCR.Data — Operações de Crédito",db:"Out/2026",d:"Carteira ativa, inadimplência e ativo problemático desde 2012, por modalidade, porte, faixa de renda, ocupação, CNAE, UF, origem dos recursos e indexador.",s:[["R$ 7,38 tri","carteira ativa"],["5,33%","inadimplência"],["8,92%","ativo problemático"]],f:"BCB · SCR.data",k:"risco inadimplência modalidades uf cnae"},
  {id:"sfn-estatisticas-monetarias-e-de-credito",g:"cred",b:"R$",t:"Estatísticas Monetárias e de Crédito",db:"Out/2026",d:"Saldo e concessões de crédito, juros, spread, ICC, inadimplência, endividamento e comprometimento de renda das famílias, base monetária e agregados M1 a M4.",s:[["R$ 7,47 tri","saldo de crédito"],["32,93% a.a.","taxa média"],["50,0%","endividamento das famílias"]],f:"BCB · Nota de Estatísticas Monetárias e de Crédito e SGS",k:"juros spread endividamento famílias selic m2"},
  {id:"sfn-taxas-de-credito",g:"cred",b:"%",t:"Taxas de Juros por Instituição",db:"Dez/2026",d:"Taxas de juros das operações de crédito por instituição em 23 modalidades, com mediana e faixa do mercado, ranking e comparação com a Selic.",s:[["32,93% a.a.","taxa média"],["13,75%","Selic"],["1.354%","maior taxa do rotativo"]],f:"BCB · taxas de juros por instituição e SGS",k:"juros taxas ranking cartão rotativo consignado"},
+ {id:"sfn-mercado-imobiliario",g:"cred",b:"IMOB",t:"Mercado Imobiliário",db:"Set/2026",d:"Crédito imobiliário por segmento (SFH, FGTS, taxas de mercado, comercial e home equity), taxas, LTV, inadimplência, imóveis financiados, funding (poupança SBPE, LCI, CRI) e ranking por UF.",s:[["R$ 1,47 tri","carteira imobiliária PF"],["R$ 301,1 bi","contratado em 12 meses"],["13,91% a.a.","taxa SFH PF"]],f:"BCB · Estatísticas do Mercado Imobiliário",k:"imobiliário habitacional sfh fgts sbpe poupança lci cri financiamento imóveis casa apartamento"},
  {id:"sfn-estban",g:"cred",b:"EB",t:"ESTBAN — Crédito e Agências por Município",db:"Set/2026",d:"Crédito, captação, poupança e agências por município, UF e banco, com crédito rural e imobiliário, concentração (HHI) e municípios que ficaram sem agência.",s:[["R$ 6,07 tri","crédito das agências"],["12.695","agências"],["−1.851","agências em 12m"]],f:"BCB · ESTBAN (doc. 4500)",k:"agências municípios poupança captação bancos"},
  {id:"sfn-ifdata-conglomerados-financeiros",g:"inst",b:"IF",t:"IF.data — Conglomerados Financeiros",db:"Set/2026",d:"Ativo, crédito, captações, patrimônio e lucro de todas as instituições do SFN, com filtros em cascata por segmento, tipo, sistema, central, instituição e UF.",s:[["R$ 20,0 tri","ativos do SFN"],["1.463","instituições"],["6,6%","fatia das cooperativas"]],f:"BCB · IF.data (relatório resumo)",k:"bancos ativos lucro ranking instituições"},
  {id:"sfn-ifdata-conglomerados-prudenciais",g:"inst",b:"IF",t:"IF.data — Conglomerados Prudenciais",db:"Set/2026",d:"Visão prudencial do SFN e aba de carteira de crédito em 8 aberturas: modalidade, porte, atividade econômica, prazo, indexador, região e carteiras C1 a C5.",s:[["R$ 8,2 tri","carteira de crédito"],["4,71%","inadimplência"],["7,57%","ativos problemáticos"]],f:"BCB · IF.data (resumo e relatórios de crédito)",k:"prudencial carteira vencidos porte atividade"},
  {id:"sfn-evolucao",g:"inst",b:"SFN",t:"Evolução do SFN",db:"Ago/2026",d:"Quantidade de instituições por tipo mês a mês, autorizações e cancelamentos, fintechs (SCD e SEP), instituições de pagamento, bancos e capital estrangeiro.",s:[["1.769","instituições"],["201","instituições de pagamento"],["756","cooperativas"]],f:"BCB · Evolução do SFN (Unicad)",k:"fintech scd sep instituições de pagamento autorizações"},
  {id:"sfn-presenca-e-expansao",g:"inst",b:"AG",t:"Presença e Expansão",db:"21/12/2026",d:"Agências, postos e correspondentes nos 5.571 municípios: mapa, capilaridade de cada grupo, municípios atendidos só por cooperativa e expansão desde 2019.",s:[["13.411","agências"],["23.090","postos de atendimento"],["728","municípios só com coop"]],f:"BCB · Unicad e IBGE (população 2025)",k:"mapa municípios agências postos correspondentes capilaridade"},
+ {id:"sfn-seguradoras",g:"inst",b:"SEG",t:"Lucro e Índice Combinado das Seguradoras",db:"Set/2026",d:"Lucro líquido e índice combinado dos 50 maiores grupos seguradores, concentração nos grupos de bancos, combinado × lucro (float) e de onde vem o lucro de cada um.",s:[["R$ 27,5 bi","lucro jan–set/26"],["54%","com BB, Bradesco, Caixa e Itaú"],["17","lucram com combinado ≥ 100%"]],f:"Susep · SISCORP",k:"seguros seguradoras susep combinado sinistralidade float bancassurance"},
+ {id:"susep-painel-seguros",u:"https://www2.susep.gov.br/safe/menuestatistica/pims.html",g:"inst",b:"SUSEP",t:"Mercado de Seguros",db:"atualizada pela Susep",d:"Painel oficial de estatísticas da Susep sobre o mercado de seguros, previdência, capitalização e resseguro: prêmios, sinistros, provisões e indicadores por empresa, ramo e UF. Abre no site da Susep.",s:[["Oficial","fonte Susep"],["Seguros","previdência e capitalização"],["↗","abre em nova aba"]],f:"Susep · Painel de estatísticas (PIMS)",k:"seguros susep prêmios sinistros previdência capitalização resseguro ramos"},
  {id:"sfn-depositos-a-prazo",g:"capt",b:"DP",t:"Depósitos a Prazo",db:"Jun/2026",d:"Estoque de CDB, RDB e DPGE por segmento, prazo a decorrer, resgate antecipado, detentor e emissor, com aba de cooperativas e série desde 2006.",s:[["R$ 3,83 tri","estoque"],["12,7%","cooperativas"],["+24,7%","coops em 12m"]],f:"BCB · Estatísticas de depósitos a prazo",k:"cdb rdb dpge captação funding"},
  {id:"sfn-letras-financeiras",g:"capt",b:"LF",t:"Letras Financeiras",db:"Out/2026",d:"Estoque e crescimento das Letras Financeiras, comparação com depósitos a prazo e letras de crédito, peso no M2 e nos títulos privados, e a régua da B3.",s:[["R$ 761,5 bi","estoque"],["+13,1%","em 12 meses"],["9,6%","do M2"]],f:"BCB · SGS (M2) e B3",k:"lf funding renda fixa m2 b3"},
  {id:"sfn-consorcios",g:"capt",b:"4110",t:"Consórcios",db:"Set/2026",d:"Balancetes das administradoras e dos grupos de consórcio: ativo, receita de taxa de administração, resultado, carteira dos grupos e bens a contemplar, por vínculo.",s:[["R$ 1,01 tri","cotas a receber"],["122","administradoras"],["50,8% a.a.","resultado / PL"]],f:"BCB · balancetes (docs. 4010 e 4110)",k:"consórcio administradoras grupos ademicon"},
  {id:"sfn-digitalizacao-financeira",g:"cred",b:"PIX",t:"Digitalização Financeira",db:"Nov/2026",d:"Pix por natureza, forma de iniciação, região e idade; Pix × cartões × boleto × TED × cheque; canais de atendimento, chaves Pix por instituição e segurança (MED).",s:[["8,02 bi","Pix no mês"],["57,6%","dos pagamentos"],["188,4 mi","usuários do Pix"]],f:"BCB · Estatísticas do Pix e de Pagamentos de Varejo",k:"pix pagamentos cartões boleto ted canais celular"}
 ];
 const KPI=[
- {l:"Painéis",v:"18",n:"4 grupos temáticos",c:"var(--teal)"},
+ {l:"Painéis",v:"21",n:"4 grupos temáticos",c:"var(--teal)"},
  {l:"Ativos do SFN",v:"R$ 20,0 tri",n:"IF.data · set/2026",c:"var(--purple)"},
  {l:"Carteira de crédito",v:"R$ 7,38 tri",n:"SCR.data · out/2026",c:"var(--amber)"},
  {l:"Inadimplência",v:"5,33%",n:"> 90 dias · out/2026",c:"var(--rose)"},
@@ -207,7 +210,7 @@ const IC={ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 let G="all";
 
 /* menu lateral */
-$("#nav").innerHTML=`<a class="nav-home on" href="#" data-home>${IC.home}Início · todos os painéis</a>`+GRUPOS.map(([g,n])=>`<div class="grp"><h4>${n}</h4>${P.filter(p=>p.g===g).map(p=>`<a class="it" href="#${p.id}" data-id="${p.id}" title="${esc(p.t)}"><span class="bd">${p.b}</span>${esc(p.t)}</a>`).join("")}</div>`).join("");
+$("#nav").innerHTML=`<a class="nav-home on" href="#" data-home>${IC.home}Início · todos os painéis</a>`+GRUPOS.map(([g,n])=>`<div class="grp"><h4>${n}</h4>${P.filter(p=>p.g===g).map(p=>(p.u?`<a class="it" href="${p.u}" target="_blank" rel="noopener" title="${esc(p.t)} (abre o site da Susep)">`:`<a class="it" href="#${p.id}" data-id="${p.id}" title="${esc(p.t)}">`)+`<span class="bd">${p.b}</span>${esc(p.t)}${p.u?" ↗":""}</a>`).join("")}</div>`).join("");
 /* indicadores */
 $("#kpis").innerHTML=KPI.map(k=>`<div class="kpi" style="--c:${k.c}"><div class="l">${k.l}</div><div class="v">${k.v}</div><div class="n">${k.n}</div></div>`).join("");
 /* filtros por grupo */
@@ -218,11 +221,11 @@ $("#q").oninput=list;
 function card(p){return `<article class="card"><div class="ch"><div class="badge">${p.b}</div><div><h3>${esc(p.t)}</h3><span class="db">Data-base: ${p.db}</span></div></div>
  <p>${esc(p.d)}</p><div class="st">${p.s.map(([v,l])=>`<div><b title="${esc(v)}">${v}</b><span>${l}</span></div>`).join("")}</div>
  <div class="src">${esc(p.f)}</div>
- <div class="acts"><a class="btn pri" href="#${p.id}">${IC.open}Abrir aqui</a><a class="btn" href="${BASE+p.id}/" target="_blank" rel="noopener">${IC.ext}Nova aba</a></div></article>`}
+ <div class="acts">${p.u?`<a class="btn pri" href="${p.u}" target="_blank" rel="noopener">${IC.ext}Abrir no site da Susep</a>`:`<a class="btn pri" href="#${p.id}">${IC.open}Abrir aqui</a><a class="btn" href="${BASE+p.id}/" target="_blank" rel="noopener">${IC.ext}Nova aba</a>`}</div></article>`}
 function list(){
  const q=norm($("#q").value.trim());let n=0;
  const html=GRUPOS.filter(([g])=>G==="all"||G===g).map(([g,nm])=>{const ps=P.filter(p=>p.g===g&&(!q||norm([p.t,p.d,p.f,p.k,p.b].join(" ")).includes(q)));n+=ps.length;return ps.length?`<div class="sec"><h2>${nm}</h2><div class="grid">${ps.map(card).join("")}</div></div>`:""}).join("");
- $("#list").innerHTML=html;$("#empty").style.display=n?"none":"block";$("#cnt").textContent=n===P.length?"18 painéis":`${n} de 18 painéis`;
+ $("#list").innerHTML=html;$("#empty").style.display=n?"none":"block";$("#cnt").textContent=n===P.length?`${P.length} painéis`:`${n} de ${P.length} painéis`;
 }
 
 /* navegação: #id abre o painel dentro do portal */
@@ -231,6 +234,7 @@ function route(){
  document.querySelectorAll(".it").forEach(a=>a.classList.toggle("on",!!p&&a.dataset.id===p.id));
  $(".nav-home").classList.toggle("on",!p);document.body.classList.remove("menu");
  if(!p){document.body.classList.remove("view");document.title="Portal de Dados do SFN e SNCC";const f=$("#ifr");if(f.src)f.removeAttribute("src");return}
+ if(p.u){history.replaceState(null,"",location.pathname);window.open(p.u,"_blank","noopener");route();return}
  document.body.classList.add("view");document.title=p.t+" · Portal de Dados do SFN e SNCC";
  $("#vb").textContent=p.b;$("#vt").textContent=p.t;$("#vs").textContent="Data-base "+p.db+" · "+p.f;$("#vnew").href=BASE+p.id+"/";
  const f=$("#ifr"),u=BASE+p.id+"/";if(f.getAttribute("src")!==u){$("#load").style.display="grid";f.src=u}
